@@ -28,4 +28,4 @@ https://gitlab.com/gitlab-org/omnibus-gitlab/blob/master/doc/settings/configurat
 所以可以知道gitlab是用自己的user來管理儲存路徑，但因為我建的那個資料夾owner是root，git user不能存取，所以就error了，
 原本應該用chown改一下owner就好了，但因為我的repo是建在根目錄，除了root其他user根本不能讀啊，所以owner改不動，
 只好再重新弄一個container把volume設在git user可以讀的地方了，像是/var底下
-
+https://gitlab.com/gitlab-org/omnibus-gitlab/issues/3309
