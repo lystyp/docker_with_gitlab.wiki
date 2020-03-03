@@ -23,8 +23,10 @@ https://gitlab.com/gitlab-org/omnibus-gitlab/blob/master/doc/settings/configurat
     Ran set -x && [ "$(stat --printf='%U' $(readlink -f /repo))" = 'git' ] returned 1
 -----------------------------------------------------------------------------------------------
 怎麼解決呢?
+https://gitlab.com/gitlab-org/omnibus-gitlab/issues/3309
 看起來是使用者的問題，stat --printf='%U' $(readlink -f /repo) 這個指令會回傳root，若把路徑改成gitlab default的/var/opt/gitlab/git-data，則會回傳git，
 用ls -l也可以看出來，兩個資料夾的owner不一樣，一個是git，一個是root，
 所以可以知道gitlab是用自己的user來管理儲存路徑，但因為我建的那個資料夾owner是root，git user不能存取，所以就error了，
 原本應該用chown改一下owner就好了，但因為我的repo是用volume建的，根本不能改權限啊!!!怎麼辦
-https://gitlab.com/gitlab-org/omnibus-gitlab/issues/3309
+看起來是docker本身的問題欸!
+https://github.com/docker/for-win/issues/39
