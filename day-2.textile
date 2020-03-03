@@ -30,3 +30,4 @@ https://gitlab.com/gitlab-org/omnibus-gitlab/issues/3309
 原本應該用chown改一下owner就好了，但因為我的repo是用volume建的，根本不能改權限啊!!!怎麼辦
 看起來是docker本身的問題欸!
 https://github.com/docker/for-win/issues/39
+在windows上才會發生，先跳過吧!
