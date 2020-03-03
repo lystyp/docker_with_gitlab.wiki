@@ -1,0 +1,31 @@
+目前已經建好docker環境的gitlab，
+現在遇到的問題是要怎麼把gitlab存repo的位置連結到windows的實體空間呢?
+用volume，所以要先用 docker commit來把container存成一個image，再跑一個新的image， https://yeasy.gitbooks.io/docker_practice/image/commit.html
+docker commit container名稱 新image名稱:版本
+
+接著我volume弄好了，我要把gitlab存repo的路徑改到我指令的路徑，
+照底下這個方法修改(改這個檔案 > gitlab.rb，不是改它的內容，是要自己新增一行，她內容全部都是註解啊，有跟沒有一樣)，
+https://gitlab.com/gitlab-org/omnibus-gitlab/blob/master/doc/settings/configuration.md#storing-git-data-in-an-alternative-directory
+跑 gitlab-ctl reconfigure會出現error，
+ ================================================================================
+    Error executing action `run` on resource 'ruby_block[directory resource: /repo]'
+    ================================================================================
+
+    Mixlib::ShellOut::ShellCommandFailed
+    ------------------------------------
+    Failed asserting that ownership of "/repo" was git
+    ---- Begin output of set -x && [ "$(stat --printf='%U' $(readlink -f /repo))" = 'git' ] ----
+    STDOUT:
+    STDERR: + readlink -f /repo
+    + stat --printf=%U /repo
+    + [ root = git ]
+    ---- End output of set -x && [ "$(stat --printf='%U' $(readlink -f /repo))" = 'git' ] ----
+    Ran set -x && [ "$(stat --printf='%U' $(readlink -f /repo))" = 'git' ] returned 1
+-----------------------------------------------------------------------------------------------
+怎麼解決呢?
+看起來是使用者的問題，stat --printf='%U' $(readlink -f /repo) 這個指令會回傳root，若把路徑改成gitlab default的/var/opt/gitlab/git-data，則會回傳git，
+用ls -l也可以看出來，兩個資料夾的owner不一樣，一個是git，一個是root，
+所以可以知道gitlab是用自己的user來管理儲存路徑，但因為我建的那個資料夾owner是root，git user不能存取，所以就error了，
+原本應該用chown改一下owner就好了，但因為我的repo是建在根目錄，除了root其他user根本不能讀啊，所以owner改不動，
+只好再重新弄一個container把volume設在git user可以讀的地方了，像是/var底下
+
