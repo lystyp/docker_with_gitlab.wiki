@@ -1,0 +1,9 @@
+把project import到docker裡的gitlab了，
+然後要clone到我windows裡面發現不行，
+因為他網址長這樣http://root@16f2bfa047c6/root/mobile_control_android.git
+root@16f2bfa047c6這個根本只有container裡面自己看得懂啊，所以我把它改成127.0.0.1:8787就可以了
+
+下一個目標:
+打上一個commit，會觸發行為把project裡的全部檔案給複製到volume的repo裡
+所以要先學會.gitlab-ci.yml要怎麼寫
+https://segmentfault.com/a/1190000010442764
