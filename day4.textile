@@ -1,0 +1,16 @@
+寫了一個簡單的.gitlab-ci.yml並且push上去，發現pipeline被pending了，runner並沒有根據yml裡面的描述開始跑job，
+發現原來是有error
+This job is stuck, because the project doesn't have any runners online assigned to it.
+什麼意思?
+
+https://blog.chengweichen.com/2016/04/docker-gitlab-cigitlab-runner.html
+Runner是另外一個server，用來跑job，可以建在同一個主機上(同一container?)，也可以另外自己建一個runner去跟gitlab綁定，
+然後如果job有指定要用某個docker的image當作環境來跑，
+runner就會用那個image建一個container再來跑job，runner可以預設一個image給沒有指定image的job跑，
+上面的情況，runner server的同一個環境就要有裝docker才行，
+或是連預設image都沒有，就直接用runner的環境跑(這就要很小心，有可能環境會因為job的指令髒掉)，
+
+
+另外runner有分兩種，一種是整個gitlab共用的預設的shared runner，如果我不想用這個，我也可以針對個別的project用不同的runner來跑ci，
+gitlab介面右上角有個板手(Admin Area)，裡面就可以設定runner了
+
