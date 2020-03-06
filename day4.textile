@@ -14,3 +14,9 @@ runner就會用那個image建一個container再來跑job，runner可以預設一
 另外runner有分兩種，一種是整個gitlab共用的預設的shared runner，如果我不想用這個，我也可以針對個別的project用不同的runner來跑ci，
 gitlab介面右上角有個板手(Admin Area)，裡面就可以設定runner了
 
+-------------------------------------------------------------
+上面那個網站，看起來像是在gitlab server環境底下用gitlab-runner的image來跑一個container，
+這樣不就container包container了嗎?而且我的gitlab server的環境沒有裝docker啊!
+關鍵字 docker in docker > 要搞懂
+
+
